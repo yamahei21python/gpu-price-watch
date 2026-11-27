@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23173662'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='12' font-weight='bold' fill='%23bfe0ff'%3EGPU%3C/text%3E%3C/svg%3E">
+<title>GPU Price Watch — Nebius / Vast.ai</title>
+<style>
+:root{color-scheme:dark;--bg:#080b11;--panel:#101620;--panel2:#151d29;--line:#253042;--text:#e8edf5;--muted:#8e9bad;--blue:#59a8ff;--green:#39d98a;--red:#ff5c72;--amber:#ffbd4a;--purple:#b38aff;--cyan:#42d7e8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}button,select{font:inherit}button{cursor:pointer}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 28px;border-bottom:1px solid var(--line);background:rgba(8,11,17,.94);backdrop-filter:blur(14px)}.brand{display:flex;align-items:center;gap:12px}.mark{width:34px;height:34px;border:1px solid #3a7fc6;border-radius:9px;display:grid;place-items:center;background:linear-gradient(145deg,#173b62,#0d1827);color:#bfe0ff;font-weight:800}h1{font-size:18px;line-height:1.2;margin:0;letter-spacing:.02em}.sub{margin:3px 0 0;color:var(--muted);font-size:12px}.stamp{text-align:right;color:var(--muted);font-size:12px}.stamp b{display:block;color:var(--text);font-weight:600}.wrap{max-width:1500px;margin:auto;padding:24px 28px 48px}.banner{padding:11px 14px;border-radius:9px;margin-bottom:12px;border:1px solid}.banner.error{background:#36151d;border-color:#72303c;color:#ffc1ca}.banner.warn{background:#302714;border-color:#665021;color:#ffe1a0}.banner ul{margin:0;padding-left:18px}.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}.kpi{padding:16px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,var(--panel2),var(--panel));min-height:104px}.kpi .label{color:var(--muted);font-size:12px}.kpi .value{margin-top:7px;font-size:26px;font-weight:750;letter-spacing:-.02em}.kpi .note{margin-top:4px;color:var(--muted);font-size:11px}.red{color:var(--red)}.amber{color:var(--amber)}.green{color:var(--green)}.blue{color:var(--blue)}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,.75fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line)}.card-head h2{font-size:14px;margin:0}.card-head p{margin:3px 0 0;color:var(--muted);font-size:11px}.badge{display:inline-block;padding:2px 7px;border-radius:99px;background:#1d2a3b;color:#a9c6e7;font-size:10px;font-weight:700;letter-spacing:.04em}.controls{display:flex;flex-wrap:wrap;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);background:#0d131c}.control{display:flex;flex-direction:column;gap:4px;min-width:130px;flex:1}.control label{font-size:10px;color:var(--muted);letter-spacing:.06em}.control select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#121a25;color:var(--text);outline:none}.control select:focus{border-color:var(--blue)}.chart-wrap{position:relative;padding:8px 8px 2px;min-height:330px}.chart-wrap svg{display:block;width:100%;height:330px}.chart-empty{display:grid;place-items:center;height:320px;color:var(--muted)}.tooltip{position:fixed;z-index:50;pointer-events:none;min-width:190px;max-width:330px;padding:10px 12px;border:1px solid #3a4a60;border-radius:8px;background:#111a26;box-shadow:0 8px 30px #0009;font-size:12px}.tooltip[hidden]{display:none}.tip-head{font-weight:700;margin-bottom:6px;color:#cfe2f8}.tip-row{display:flex;justify-content:space-between;gap:18px}.tip-row span{display:flex;align-items:center;gap:6px;color:#c4cede}.tip-row i{width:8px;height:8px;border-radius:50%;display:inline-block}.alerts{padding:8px 14px 14px;max-height:720px;overflow:auto}.alert-item{width:100%;text-align:left;padding:12px;margin-top:8px;border:1px solid var(--line);border-radius:9px;background:#121a25;color:var(--text)}.alert-item:hover{border-color:#49627f;background:#162130}.alert-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.alert-name{font-weight:700}.sev{padding:2px 7px;border-radius:99px;font-size:10px;font-weight:800}.sev.critical{background:#4a1a23;color:#ff9cab}.sev.warning{background:#443313;color:#ffd27c}.sev.watch{background:#1b3048;color:#a9d2ff}.alert-meta{color:var(--muted);font-size:11px;margin-top:3px}.alert-nums{display:flex;gap:16px;margin-top:9px;font-size:12px}.alert-nums b{display:block;font-size:15px}.empty{padding:28px;text-align:center;color:var(--muted)}.table-card{margin-top:16px}.table-wrap{overflow:auto;max-height:520px}table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}th,td{padding:10px 12px;border-bottom:1px solid #1d2734;text-align:right}th:first-child,td:first-child,th:nth-child(2),td:nth-child(2),th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4){text-align:left}th{position:sticky;top:0;background:#141c27;color:#a8b6c8;font-size:10px;letter-spacing:.05em;z-index:1}tbody tr:hover{background:#141d29}.num{font-variant-numeric:tabular-nums}.down{color:var(--green);font-weight:700}.up{color:var(--red);font-weight:700}.flat{color:var(--muted)}.provider{font-size:10px;color:var(--muted)}.method{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.method .card{padding:18px}.method h2{font-size:14px;margin:0 0 10px}.method p,.method li{color:#aeb9c8;font-size:12px}.method ul{margin:0;padding-left:18px}.caution{border-left:3px solid var(--amber)}.sources{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.footer{margin-top:20px;color:#69778a;font-size:11px;display:flex;justify-content:space-between;gap:16px}.loading{padding:60px;text-align:center;color:var(--muted)}
+@media(max-width:1050px){.kpis{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:1fr}.alerts{max-height:420px}}
+@media(max-width:640px){.topbar{position:static;align-items:flex-start;padding:14px}.stamp{display:none}.wrap{padding:16px 12px 36px}.kpis{grid-template-columns:repeat(2,1fr)}.kpi .value{font-size:22px}.method{grid-template-columns:1fr}.card-head{padding:13px}.controls{padding:12px}.control{min-width:110px}.footer{display:block}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="mark">GPU</div><div><h1>GPU Price Watch</h1><p class="sub">Nebius preemptible / Vast.ai rental offers — 30日平均急落アラート</p></div></div>
+  <div class="stamp">最終取得<b id="updated">—</b></div>
+</header>
+<main class="wrap">
+  <div id="banners"></div>
+  <section class="kpis" id="kpis"></section>
+  <section class="layout">
+    <article class="card">
+      <div class="card-head"><div><h2>価格推移 <span class="badge">USD / GPU-hour</span></h2><p id="chart-sub">—</p></div><span class="badge" id="chart-count">0 series</span></div>
+      <div class="controls">
+        <div class="control"><label for="provider">PROVIDER</label><select id="provider"></select></div>
+        <div class="control"><label for="gpu">GPU</label><select id="gpu"></select></div>
+        <div class="control"><label for="market">MARKET</label><select id="market"></select></div>
+        <div class="control"><label for="region">REGION</label><select id="region"></select></div>
+      </div>
+      <div class="chart-wrap" id="chart"></div>
+    </article>
+    <article class="card">
+      <div class="card-head"><div><h2>急落アラート</h2><p>30日比 -20% / 24時間比 -15% 以上</p></div><span class="badge" id="alert-count">0</span></div>
+      <div class="alerts" id="alerts"></div>
+    </article>
+  </section>
+
+  <article class="card table-card">
+    <div class="card-head"><div><h2>地域別 現在価格</h2><p>Vast.aiオファーは単体GPU・rentableの最安値。market-metricsは公式履歴のavail_p10（global）。空欄は履歴不足または該当なし。</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Provider</th><th>GPU</th><th>Market</th><th>Region</th><th>Current</th><th>7日平均</th><th>30日平均</th><th>24h</th><th>30日比</th><th>Offers</th><th>Available</th><th>Alert</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </article>
+
+  <section class="method">
+    <article class="card"><h2>計算方法</h2><ul id="method-list"></ul><div class="sources" id="sources"></div></article>
+    <article class="card caution"><h2>解釈上の注意</h2><p id="counterevidence"></p><p>複数事業者・複数GPUの同時下落は供給増または需要減を示すが、原因はこの価格データだけでは特定できない。特に中国向け計算資源の「席替え」は仮説であり、確認済み事実として扱わない。</p><p>更新: <code>python3 gpu_price_tracker.py refresh</code> / 表示: <code>python3 gpu_price_tracker.py serve</code></p></article>
+  </section>
+  <footer class="footer"><span>個人調査用。投資判断・取引執行は一次情報で確認。</span><span id="coverage">—</span></footer>
+</main>
+<div class="tooltip" id="tooltip" hidden></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const state = {data:null,provider:'Nebius',gpu:'B300',market:'preemptible',region:'all'};
+const colors = ['#59a8ff','#39d98a','#ffbd4a','#b38aff','#42d7e8','#ff7b93','#a3e635','#fb923c','#e879f9','#94a3b8'];
+const marketNames = {'preemptible':'Preemptible','on-demand':'On-demand','interruptible':'Interruptible','market-metrics':'Market metrics'};
+const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = value => value == null ? '—' : '$' + Number(value).toFixed(value < 1 ? 3 : 2);
+const pct = value => value == null ? '—' : (value > 0 ? '+' : '') + Number(value).toFixed(1) + '%';
+const pctClass = value => value == null ? 'flat' : value < 0 ? 'down' : value > 0 ? 'up' : 'flat';
+const shortDate = value => { const d=new Date(value); return Number.isNaN(d.getTime()) ? '' : `${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`; };
+const unique = values => [...new Set(values)];
+const severityRank = {critical:0,warning:1,watch:2,normal:3};
+
+function filteredSeries(){
+  if(!state.data) return [];
+  return state.data.series.filter(s=>s.provider===state.provider && s.gpu===state.gpu && s.market_type===state.market);
+}
+function setSelect(id,values,current){
+  const el=$(id); el.innerHTML='';
+  values.forEach(value=>{const o=document.createElement('option');o.value=value;o.textContent=value;o.selected=value===current;el.appendChild(o);});
+}
+function syncControls(resetRegion=false){
+  const all=state.data.series;
+  const providers=unique(all.map(s=>s.provider)).sort();
+  if(!providers.includes(state.provider)) state.provider=providers[0] || '';
+  const providerRows=all.filter(s=>s.provider===state.provider);
+  const gpus=unique(providerRows.map(s=>s.gpu)).sort((a,b)=>a.localeCompare(b));
+  if(!gpus.includes(state.gpu)) state.gpu=gpus[0] || '';
+  const gpuRows=providerRows.filter(s=>s.gpu===state.gpu);
+  const markets=unique(gpuRows.map(s=>s.market_type)).sort();
+  if(!markets.includes(state.market)) state.market=markets[0] || '';
+  const rows=filteredSeries();
+  const regions=['all',...unique(rows.map(s=>s.region)).sort()];
+  if(resetRegion || !regions.includes(state.region)) state.region='all';
+  setSelect('provider',providers,state.provider);
+  setSelect('gpu',gpus,state.gpu);
+  setSelect('market',markets,state.market);
+  setSelect('region',regions,state.region);
+}
+function renderKpis(){
+  const s=state.data.series, alerts=state.data.alerts;
+  const critical=alerts.filter(a=>a.severity==='critical').length;
+  const warning=alerts.filter(a=>a.severity==='warning').length;
+  const b300=s.filter(x=>x.provider==='Nebius'&&x.gpu==='B300'&&x.current!=null).sort((a,b)=>a.current-b.current)[0];
+  const h100=s.filter(x=>x.provider==='Vast.ai'&&x.gpu==='H100'&&x.market_type==='on-demand'&&x.current!=null).sort((a,b)=>a.current-b.current)[0];
+  const cards=[
+    ['重大アラート',critical,critical?'30日比 -50% / 24h -30% 未満':'該当なし',critical?'red':'green'],
+    ['警告',warning,'30日比 -20% / 24h -15% 未満',warning?'amber':'green'],
+    ['Nebius B300 最安',b300?money(b300.current):'—',b300?`${b300.region} / 30日比 ${pct(b300.drop30)}`:'取得なし','blue'],
+    ['Vast.ai H100 最安',h100?money(h100.current):'—',h100?`${h100.region} / On-demand`:'取得なし','blue'],
+    ['Vast.ai 履歴',`${state.data.meta.vast_history_days}日`,`オファー30日比28日分 / 公式 ${state.data.meta.vast_metrics_days||0}日`,state.data.meta.vast_history_days>=28||(state.data.meta.vast_metrics_days||0)>=28?'green':'amber']
+  ];
+  $('kpis').innerHTML=cards.map(([label,value,note,cls])=>`<div class="kpi"><div class="label">${esc(label)}</div><div class="value ${cls}">${esc(value)}</div><div class="note">${esc(note)}</div></div>`).join('');
+}
+function renderBanners(){
+  const errors=state.data.meta.errors||[], warnings=state.data.meta.warnings||[];
+  let html='';
+  if(errors.length) html+=`<div class="banner error"><b>取得失敗 — 前回データの可能性</b><ul>${errors.map(e=>`<li>${esc(e.provider)}: ${esc(e.message)}</li>`).join('')}</ul></div>`;
+  if(warnings.length) html+=`<div class="banner warn"><ul>${warnings.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`;
+  $('banners').innerHTML=html;
+  $('updated').textContent=new Date(state.data.meta.generated_at).toLocaleString('ja-JP');
+}
+function renderAlerts(){
+  const alerts=state.data.alerts;
+  $('alert-count').textContent=alerts.length;
+  $('alerts').innerHTML=alerts.length?alerts.map(a=>`<button class="alert-item" data-id="${esc(a.id)}"><div class="alert-top"><span class="alert-name">${esc(a.gpu)} <span class="provider">/ ${esc(a.provider)}</span></span><span class="sev ${a.severity}">${a.severity.toUpperCase()}</span></div><div class="alert-meta">${esc(a.region)} · ${esc(marketNames[a.market_type]||a.market_type)}</div><div class="alert-nums"><span>現在<b>${money(a.current)}</b></span><span>30日平均<b>${money(a.avg30)}</b></span><span class="${pctClass(a.drop30)}">30日比<b>${pct(a.drop30)}</b></span><span class="${pctClass(a.drop24)}">24h<b>${pct(a.drop24)}</b></span></div></button>`).join(''):'<div class="empty">アラートなし</div>';
+  document.querySelectorAll('.alert-item').forEach(btn=>btn.addEventListener('click',()=>{
+    const item=state.data.series.find(s=>s.id===btn.dataset.id); if(!item)return;
+    state.provider=item.provider;state.gpu=item.gpu;state.market=item.market_type;state.region=item.region;
+    syncControls();renderChart();renderTable();$('chart').scrollIntoView({behavior:'smooth',block:'center'});
+  }));
+}
+function renderTable(){
+  const rows=[...state.data.series].sort((a,b)=>severityRank[a.severity]-severityRank[b.severity]||(a.drop30??0)-(b.drop30??0)||a.current-b.current);
+  $('rows').innerHTML=rows.map(s=>`<tr><td>${esc(s.provider)}</td><td><b>${esc(s.gpu)}</b><div class="provider">${esc(s.variant)}</div></td><td>${esc(marketNames[s.market_type]||s.market_type)}</td><td>${esc(s.region)}</td><td class="num">${money(s.current)}</td><td class="num">${money(s.avg7)}</td><td class="num">${money(s.avg30)}</td><td class="num ${pctClass(s.drop24)}">${pct(s.drop24)}</td><td class="num ${pctClass(s.drop30)}">${pct(s.drop30)}</td><td class="num">${s.offers_count==null?'—':s.offers_count}</td><td class="num">${s.available_count==null?'—':s.available_count}</td><td><span class="sev ${s.severity}">${s.severity.toUpperCase()}</span></td></tr>`).join('');
+}
+function niceTicks(min,max,count=4){
+  if(min===max){min=Math.max(0,min*.9);max=max*1.1||1;}
+  const raw=(max-min)/count,mag=10**Math.floor(Math.log10(raw)),norm=raw/mag;
+  const step=(norm<=1?1:norm<=2?2:norm<=2.5?2.5:norm<=5?5:10)*mag;
+  const lo=Math.max(0,Math.floor(min/step)*step),hi=Math.ceil(max/step)*step,ticks=[];
+  for(let v=lo;v<=hi+step*.5;v+=step)ticks.push(+v.toFixed(10));
+  return ticks;
+}
+function renderChart(){
+  let rows=filteredSeries();
+  if(state.region!=='all')rows=rows.filter(s=>s.region===state.region);
+  rows.sort((a,b)=>a.current-b.current);rows=rows.slice(0,8);
+  $('chart-count').textContent=`${rows.length} series`;
+  $('chart-sub').textContent=`${state.provider} · ${state.gpu} · ${marketNames[state.market]||state.market}${state.region!=='all'?' · '+state.region:''} — 直近30日`;
+  if(!rows.length){$('chart').innerHTML='<div class="chart-empty">表示できるデータがありません</div>';return;}
+  const width=900,height=330,pad={l:58,r:16,t:16,b:32},iw=width-pad.l-pad.r,ih=height-pad.t-pad.b;
+  const allPoints=rows.flatMap(s=>s.points).filter(p=>p&&p[1]!=null&&Number.isFinite(Date.parse(p[0])));
+  if(!allPoints.length){$('chart').innerHTML='<div class="chart-empty">ポイントがありません</div>';return;}
+  const times=allPoints.map(p=>Date.parse(p[0]));
+  const start=Math.min(...times),end=Math.max(...times);
+  const vals=allPoints.map(p=>p[1]),ticks=niceTicks(Math.min(...vals)*.96,Math.max(...vals)*1.04);
+  const ymin=ticks[0],ymax=ticks[ticks.length-1];
+  const x=t=>start===end?pad.l+iw/2:pad.l+((Date.parse(t)-start)/(end-start))*iw;
+  const y=v=>pad.t+ih-((v-ymin)/(ymax-ymin))*ih;
+  let svg=`<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="GPU価格推移">`;
+  ticks.forEach(t=>{svg+=`<line x1="${pad.l}" x2="${width-pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="#243042" stroke-width="1"/><text x="${pad.l-9}" y="${y(t)+4}" fill="#7f8ea2" font-size="11" text-anchor="end">$${t<1?t.toFixed(2):t.toFixed(t<10?1:0)}</text>`;});
+  const labelCount=5;
+  for(let i=0;i<labelCount;i++){const t=start+(end-start)*i/(labelCount-1);svg+=`<text x="${x(new Date(t).toISOString())}" y="${height-8}" fill="#7f8ea2" font-size="11" text-anchor="middle">${shortDate(new Date(t).toISOString())}</text>`;}
+  rows.forEach((s,i)=>{
+    let d='',pen=false;
+    s.points.forEach(([t,v])=>{if(v==null){pen=false;return;}d+=(pen?'L':'M')+x(t).toFixed(2)+' '+y(v).toFixed(2)+' ';pen=true;});
+    svg+=`<path d="${d}" fill="none" stroke="${colors[i%colors.length]}" stroke-width="1.7" vector-effect="non-scaling-stroke" opacity=".95"/>`;
+  });
+  svg+=`<line id="cross" x1="0" x2="0" y1="${pad.t}" y2="${pad.t+ih}" stroke="#94a3b8" stroke-dasharray="3 3" opacity="0"/><rect id="overlay" x="${pad.l}" y="${pad.t}" width="${iw}" height="${ih}" fill="transparent" style="cursor:crosshair"/></svg>`;
+  const legend=`<div style="display:flex;flex-wrap:wrap;gap:10px;padding:0 18px 10px;color:#aeb9c8;font-size:11px">${rows.map((s,i)=>`<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${colors[i%colors.length]};margin-right:5px"></i>${esc(s.region)} <b>${money(s.current)}</b></span>`).join('')}</div>`;
+  $('chart').innerHTML=legend+svg;
+  const overlay=$('overlay'),cross=$('cross'),tip=$('tooltip');
+  const nearestPoint=(points,target)=>{let best=null,distance=Infinity;for(const p of points){const d=Math.abs(Date.parse(p[0])-target);if(d<distance){distance=d;best=p;}}return best;};
+  overlay.addEventListener('mousemove',ev=>{
+    const box=overlay.getBoundingClientRect(),ratio=Math.max(0,Math.min(1,(ev.clientX-box.left)/box.width)),target=start+(end-start)*ratio;
+    const anchor=nearestPoint(rows[0].points,target);
+    if(anchor){cross.setAttribute('x1',x(anchor[0]));cross.setAttribute('x2',x(anchor[0]));cross.setAttribute('opacity','1');}
+    tip.innerHTML=`<div class="tip-head">${esc(anchor?anchor[0]:'—')}</div>${rows.map((s,i)=>{const p=nearestPoint(s.points,target);return p?`<div class="tip-row"><span><i style="background:${colors[i%colors.length]}"></i>${esc(s.region)} <small>${shortDate(p[0])}</small></span><b>${money(p[1])}</b></div>`:'';}).join('')}`;
+    tip.hidden=false;let left=ev.clientX+14,top=ev.clientY-12;if(left+tip.offsetWidth>innerWidth-8)left=ev.clientX-tip.offsetWidth-14;if(top+tip.offsetHeight>innerHeight-8)top=innerHeight-tip.offsetHeight-8;tip.style.left=left+'px';tip.style.top=top+'px';
+  });
+  overlay.addEventListener('mouseleave',()=>{tip.hidden=true;cross.setAttribute('opacity','0');});
+}
+function renderMethod(){
+  const m=state.data.meta.methodology;
+  $('method-list').innerHTML=`<li>Nebius: ${esc(m.nebius_avg)}</li><li>Vast.aiオファー: ${esc(m.vast_avg)}</li><li>Vast.ai公式: ${esc(m.vast_metrics||'VAST_HOST_API_KEY未設定時は取得しない')}</li><li>Alert: ${esc(m.alert)}</li><li>Causality: ${esc(m.causality)}</li>`;
+  $('counterevidence').textContent=state.data.meta.counterevidence;
+  $('sources').innerHTML=state.data.meta.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ↗</a>`).join('');
+  $('coverage').textContent=`Nebius snapshot: ${state.data.meta.nebius_snapshot_time||'—'} / Vast.aiオファー履歴: ${state.data.meta.vast_history_days}日 / 公式: ${state.data.meta.vast_metrics_days||0}日`;
+}
+async function init(){
+  try{
+    const response=await fetch('dashboard.json?t='+Date.now(),{cache:'no-store'});
+    if(!response.ok)throw new Error(`dashboard.json HTTP ${response.status}`);
+    state.data=await response.json();
+    renderBanners();renderKpis();syncControls(true);renderAlerts();renderChart();renderTable();renderMethod();
+    $('provider').addEventListener('change',e=>{state.provider=e.target.value;syncControls(true);renderChart();});
+    $('gpu').addEventListener('change',e=>{state.gpu=e.target.value;syncControls(true);renderChart();});
+    $('market').addEventListener('change',e=>{state.market=e.target.value;syncControls(true);renderChart();});
+    $('region').addEventListener('change',e=>{state.region=e.target.value;renderChart();});
+  }catch(error){
+    $('banners').innerHTML=`<div class="banner error"><b>読込失敗</b><div>${esc(error.message)}</div><div>先に refresh を実行し、HTTPサーバ経由で開いてください。</div></div>`;
+  }
+}
+init();
+</script>
+</body>
+</html>

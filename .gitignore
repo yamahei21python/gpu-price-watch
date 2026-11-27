@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+docs-preview*.png
+.DS_Store
+.vercel/
+.env
+.env.*
